@@ -218,7 +218,7 @@ label.f input,label.f textarea{min-height:46px;border:1px solid var(--line);bord
 .purp label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
 .purp label:has(input:checked){border-color:var(--gold);background:#fbf3dc}
 .purp input{accent-color:var(--navy);width:18px;height:18px}
-.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--navy);color:var(--ivory);border-radius:12px;padding:20px;margin-top:20px}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--navy);color:var(--ivory);border-radius:12px;padding:20px;margin-top:20px}
 @media(max-width:900px){.ap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.where{grid-template-columns:minmax(0,1fr)}}
 
@@ -402,6 +402,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
   <div class="where">
    <div><b>147 Carondelet Street</b><br><span class="mut">New Orleans, LA 70130. Enter under the Old Federal Reserve awning.</span></div>
    <div><b>Discreet check-in</b><br><span class="mut">A team member meets you at the door and escorts you to a private room.</span></div>
+   <div><b>Validated parking</b><br><span class="mut">Bring your parking ticket and we will validate it at check-in.</span></div>
   </div>
   <div style="max-width:420px;margin:24px 0 0 auto"><button class="btn block" data-act="book">Request appointment</button><div class="err" id="apErr" role="alert"></div></div>
  </div></div>
