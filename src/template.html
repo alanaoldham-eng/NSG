@@ -98,6 +98,13 @@ nav a:hover,nav a.on{color:var(--gold2)}
 .card:hover{box-shadow:0 10px 30px rgba(11,27,53,.12);transform:translateY(-2px)}
 .card .art{background:radial-gradient(circle at 50% 40%,#fff,#ece5d4);aspect-ratio:1.15;display:grid;place-items:center;text-decoration:none}
 .card .art svg{width:72%;height:auto}
+.pimg{display:block;width:100%;height:100%;object-fit:cover}
+.pimg.coin{object-fit:contain;padding:8%;box-sizing:border-box;mix-blend-mode:multiply}
+.card .art,.pd .big{position:relative;overflow:hidden}
+.card .art .pimg,.pd .big .pimg{position:absolute;inset:0}
+.line .pimg{width:64px;height:64px;border-radius:8px}
+.line .pimg.coin{padding:2px}
+footer .legal.credits{border-top:0;padding-top:0;font-size:12px}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-size:22px;margin:0}
 .card .spec{font-size:14px;color:var(--mut)}
@@ -475,6 +482,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
  <div><h4>Vault</h4><a href="#store">Safe deposit boxes</a><a href="#store">Depository, 2027</a><a href="#appointment">Book a visit</a></div>
  <div><h4>Web</h4><span>nsgexchange.com</span><span class="small" style="display:block;color:#8f9ab0">neworleanssilverandgold.com redirects here</span></div>
  <div class="legal">Concept prototype. Prices, stock levels, fees and appointment availability are illustrative and are not offers to buy or sell.</div>
+ <div class="legal credits">Product photos: U.S. Mint and public-domain coin images via Wikimedia Commons; bar and bullion photos from Pexels (free license). Products pictured are representative.</div>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -507,8 +515,10 @@ const def=()=>({cart:[],cat:'all',sort:'f',qty:1,cust:{name:'Jordan Batiste',ema
 let S;
 const price=(p,sp)=>p.fixed?p.fixed:Math.round((sp||spot)[p.metal]*p.oz*(1+p.prem)*100)/100;
 
+const PIMG={'gold-bar-1oz':['__PIMG_gold-bar-1oz__','photo'],'gold-eagle':['__PIMG_gold-eagle__','coin'],'silver-bar-10oz':['__PIMG_silver-bar-10oz__','photo'],'silver-eagle':['__PIMG_silver-eagle__','coin'],'gold-maple':['__PIMG_gold-maple__','photo'],'gold-bar-10oz':['__PIMG_gold-bar-10oz__','photo'],'gold-kilo':['__PIMG_gold-kilo__','photo'],'silver-bar-100oz':['__PIMG_silver-bar-100oz__','photo'],'silver-round':['__PIMG_silver-round__','photo'],'morgan-1921':['__PIMG_morgan-1921__','coin'],'saint-1924':['__PIMG_saint-1924__','coin']};
 let k=0;
 function art(p){
+ if(PIMG[p.id])return `<img class="pimg ${PIMG[p.id][1]}" src="${PIMG[p.id][0]}" alt="${p.name}" loading="lazy">`;
  const g=p.metal==='gold',i='a'+(k++);
  const c=g?['#FBE9A9','#D4A52C','#9A7414','#6e5210']:['#FFFFFF','#C9CED6','#8C949F','#5b626c'];
  const grad=`<defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><linearGradient id="${i}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs>`;
@@ -528,7 +538,7 @@ function art(p){
 
 function card(p){
  const low=p.stock<=4;
- return `<article class="card"><a class="art" href="#product-${p.id}">${art(p)}</a><div class="body"><h3>${p.name}</h3><div class="spec">${p.grade?p.grade+' · ':''}${p.pur} fine ${p.metal} · ${p.oz>=32?'32.15 oz':p.oz+' oz'}</div><div class="stock ${low?'low':''}">${low?'Only '+p.stock+' left':'In stock at the vault'}</div><div class="pr" data-p="${p.id}">${money(price(p))}</div><div class="row"><a class="btn ghost" href="#product-${p.id}">Details</a><button class="btn" data-act="add" data-id="${p.id}">Add</button></div></div></article>`;
+ return `<article class="card"><a class="art" href="#product-${p.id}">${art(p)}</a><div class="body"><h3>${p.name}</h3><div class="spec">${p.grade?p.grade+' · ':''}${p.pur} fine ${p.metal} · ${p.id==='gold-kilo'?'32.15 oz':p.oz+' oz'}</div><div class="stock ${low?'low':''}">${low?'Only '+p.stock+' left':'In stock at the vault'}</div><div class="pr" data-p="${p.id}">${money(price(p))}</div><div class="row"><a class="btn ghost" href="#product-${p.id}">Details</a><button class="btn" data-act="add" data-id="${p.id}">Add</button></div></div></article>`;
 }
 
 function flows(cur){
@@ -564,7 +574,7 @@ R.product=id=>{
   <div class="bigprice" data-p="${p.id}">${money(price(p))}</div><div class="small mut">per item · illustrative</div>
   <table class="specs"><tbody>
    <tr><td>Metal</td><td>${p.metal==='gold'?'Gold':'Silver'}</td></tr>
-   <tr><td>Fine weight</td><td>${p.oz>=32?'32.15 troy oz (1 kg)':p.oz+' troy oz'}</td></tr>
+   <tr><td>Fine weight</td><td>${p.id==='gold-kilo'?'32.15 troy oz (1 kg)':p.oz+' troy oz'}</td></tr>
    <tr><td>Purity</td><td>${p.pur} fine</td></tr>
    ${p.grade?`<tr><td>Grade</td><td>${p.grade}</td></tr>`:''}
    <tr><td>Mint or refiner</td><td>${p.maker}</td></tr>

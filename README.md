@@ -43,3 +43,8 @@ Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`.
 - `src/img/sign.jpg` (hero) and `src/img/statue.jpg` (lobby statue) are photographs taken on site by Alana Oldham.
 - `src/img/metals.jpg` (bars and coins strip) is a generated concept image; replace with approved product photography before production.
 - The logo is recreated in type from NSG's business card (gold N, silver S, gold G in an open frame).
+
+## Image credits
+- Coin photos (American Gold Eagle, American Silver Eagle, 1921 Morgan dollar, Saint-Gaudens double eagle): public domain, via Wikimedia Commons (U.S. Mint and contributors).
+- Bar and bullion photos: Pexels (free Pexels license), photos 318820, 321452, 29336321, 8442328, 4607597, 20979923, 20979925.
+- Product images live in `src/img/products/<product-id>.jpg`; `build.py` inlines them.
