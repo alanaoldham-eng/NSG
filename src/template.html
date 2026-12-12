@@ -323,7 +323,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
    <div><b>Custody</b><span>Held in NSG's vault for collection</span></div>
    <div><b>Schedule</b><span>Pick a date and time to come in</span></div>
    <div><b>Confirm</b><span>Reference number and access instructions</span></div>
-   <div><b>Visit</b><span>Finish at the Old Federal Reserve</span></div>
+   <div><b>Visit</b><span>Finish at the Old Federal Reserve, with validated parking</span></div>
   </div>
   <div class="btns" style="margin-top:28px"><a class="btn" href="#exchange">Start a purchase</a></div>
  </div></div>
@@ -377,7 +377,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
  <div class="band"><div class="wrap">
   <ol class="flow" data-step="4"></ol>
   <h1>Schedule your secure visit</h1>
-  <p class="mut">Choose a date and time to come to the Old Federal Reserve. Weekday visits only. Illustrative availability.</p>
+  <p class="mut">Choose a date and time to come to the Old Federal Reserve. Weekday visits only. Validated parking is provided for your visit. Illustrative availability.</p>
   <div class="ap">
    <div class="panel">
     <div class="cal-h"><button data-act="mprev" aria-label="Previous month">‹</button><h3 id="calT" style="margin:0"></h3><button data-act="mnext" aria-label="Next month">›</button></div>
@@ -477,7 +477,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
 
 <footer><div class="wrap">
  <div><a class="logo" href="#home"><span class="mark"><span class="g">N</span><span class="s">S</span><span class="g">G</span></span><span class="tag" style="display:block">PRECIOUS METALS<br>EXCHANGE</span></a>
- <p style="margin-top:14px">Old Federal Reserve<br>147 Carondelet Street<br>New Orleans, LA 70130</p></div>
+ <p style="margin-top:14px">Old Federal Reserve<br>147 Carondelet Street<br>New Orleans, LA 70130<br>Validated parking for visitors</p></div>
  <div><h4>Exchange</h4><a href="#exchange">Buy metals</a><a href="#sell">Sell metals</a><a href="#trade">Trade</a></div>
  <div><h4>Vault</h4><a href="#store">NSG vault</a><a href="#store">Depository, 2027</a><a href="#appointment">Book a visit</a></div>
  <div><h4>Web</h4><span>nsgexchange.com</span><span class="small" style="display:block;color:#8f9ab0">neworleanssilverandgold.com redirects here</span></div>
@@ -667,7 +667,7 @@ R.confirmation=()=>{
  <div class="cgrid">
   <div class="panel"><h3>Appointment</h3><dl class="kv"><dt>Date</dt><dd>${longDate(S.date)}</dd><dt>Time</dt><dd>${S.time}</dd><dt>Purpose</dt><dd>${purp}</dd><dt>Where</dt><dd>147 Carondelet St</dd></dl></div>
   <div class="panel"><h3>Transaction</h3>${o?`<dl class="kv">${o.lines.map(l=>`<dt>${l.qty} × ${l.name}</dt><dd>${money(l.amt)}</dd>`).join('')}${box?`<dt>${box[1]} box, first year</dt><dd>${money(box[4])}</dd>`:''}${o.fee?`<dt>Card fee</dt><dd>${money(o.fee)}</dd>`:''}<dt><b>Total</b></dt><dd><b>${money(o.total)}</b></dd><dt>Custody</dt><dd>${box?'Safe deposit box':'In-person collection'}</dd></dl>`:'<p class="mut">No purchase attached to this visit.</p>'}</div>
-  <div class="panel"><h3>When you arrive</h3><ol class="visit"><li>Bring government photo ID matching ${S.cust.name.replace(/[<>&"]/g,'')}.</li><li>Arrive 10 minutes early and enter under the Old Federal Reserve awning on Carondelet Street.</li><li>Give your reference at the desk. You will be escorted to a private room.</li><li>${box?'Inspect your metals, sign for your box and watch them placed inside.':o?'Inspect your sealed metals and sign the receipt.':'Meet a specialist in a private room.'}</li></ol></div>
+  <div class="panel"><h3>When you arrive</h3><ol class="visit"><li>Bring government photo ID matching ${S.cust.name.replace(/[<>&"]/g,'')}.</li><li>Arrive 10 minutes early and enter under the Old Federal Reserve awning on Carondelet Street.</li><li>Parking is validated: bring your parking ticket to the desk.</li><li>Give your reference at the desk. You will be escorted to a private room.</li><li>${box?'Inspect your metals, sign for your box and watch them placed inside.':o?'Inspect your sealed metals and sign the receipt.':'Meet a specialist in a private room.'}</li></ol></div>
  </div>
  <p class="small mut" style="text-align:center;margin-top:20px">Illustrative confirmation. Arrival steps are a proposed process for NSG to confirm.</p>`;
 };
